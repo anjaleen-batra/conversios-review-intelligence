@@ -1,68 +1,101 @@
 # Conversios Review Intelligence
 
-An AI-powered review management and automation platform designed to streamline customer review generation, review analysis, follow-ups, and reply management.
+A multi-agent review management platform developed during my internship at **Conversios**. The project aims to streamline customer eligibility detection, review request emails, automated follow-ups, customer review analysis, and reply management.
 
-## Overview
+## Project Overview
 
-Conversios Review Intelligence is a multi-agent system developed during an internship project at Conversios. It demonstrates how customer experiences and product engagement can be used to identify eligible customers, prepare personalised review requests, manage follow-ups, analyse incoming reviews, and generate suggested replies.
-
-The project includes an Agent Architecture interface and a separate Team Dashboard for monitoring review-management activities.
+Conversios Review Intelligence is designed to simplify the review management process for Shopify and WordPress plugins through a structured multi-agent workflow. It combines Python-based backend logic with React-based interfaces and includes human approval stages to maintain control over email communication and review responses.
 
 ## Key Features
 
-- **Eligibility Agent:** Identifies customers based on approved product usage, milestones, subscription lifecycle, and positive customer support experiences.
-- **Email Agent:** Generates personalised review-request emails and supports controlled email sending through Brevo with manual approval.
-- **Follow-up Agent:** Manages the review-request reminder sequence on Day 0, Day 7, and Day 14, with appropriate stop conditions.
-- **Review Analysis Agent:** Analyses incoming reviews and classifies them as positive, neutral, or negative.
-- **Reply Agent:** Generates suggested review replies for human approval before publishing.
+### 1. Eligibility Agent
 
-## Eligibility Categories
+Identifies customers eligible to receive review requests based on four approved categories:
 
-The system uses four categories and seven approved triggers:
+- **Product Usage and Activity:** Successfully installed the plugin and used it for at least one month.
+- **Milestone Achievers:** Achieved milestones such as 100 tracked conversions.
+- **Subscription Lifecycle:** Renewed or upgraded their subscription.
+- **Positive Customer Support Experience:** Successfully resolved support tickets, released requested features, or resolved plugin conflicts and glitches.
 
-1. Product Usage and Activity
-2. Milestone Achievers
-3. Subscription Lifecycle
-4. Positive Customer Support Experience
+### 2. Email Agent
 
-## Project Interfaces
+Prepares personalised review request emails for eligible customers. Email delivery is integrated with Brevo and includes manual approval and recipient safeguards.
 
-### Agent Architecture
+### 3. Follow-up Agent
 
-The Agent Architecture interface visualises the workflow and interaction between the different agents, including human approval stages.
+Manages automated follow-up scheduling according to the following policy:
+
+- Day 0: Initial review request.
+- Day 7: First reminder.
+- Day 14: Final reminder.
+
+Follow-ups stop when a customer submits a review, the email bounces, the customer opts out, or the campaign is manually stopped.
+
+### 4. Review Analysis Agent
+
+Analyses incoming customer reviews and categorises their sentiment as positive, neutral, or negative.
+
+### 5. Reply Agent
+
+Supports review reply management by preparing responses for human review and approval before publishing.
+
+## Agent Architecture
+
+The system follows a five-agent workflow with human approval stages.
 
 ![Agent Architecture](docs/images/agent-architecture.png)
 
-### Team Dashboard
+## Team Dashboard
 
-The Team Dashboard provides an overview of eligible customers, email campaigns, incoming reviews, and reply management.
+A React-based dashboard provides an interface for monitoring review management activities.
 
-![Team Dashboard](docs/images/team-dashboard.png)
+### Dashboard Overview
 
-### Email Testing
+![Dashboard Overview](docs/images/team-dashboard-overview.png)
 
-Email delivery was tested using Brevo with internal test recipients and manual sending approval.
+### Eligible Customers
 
-![Email Testing](docs/images/email-test.png)
+![Eligible Customers](docs/images/eligible-customers.png)
+
+### Email Management
+
+![Email Management](docs/images/email-management.png)
+
+### Incoming Reviews
+
+![Incoming Reviews](docs/images/incoming-reviews.png)
+
+### Reply Management
+
+![Reply Management](docs/images/reply-management.png)
+
+## Email Testing
+
+Brevo was integrated to test email delivery using internal test recipients. Manual approval and recipient restrictions were implemented to control sending.
+
+![Email Testing](docs/images/email-test.jpg)
 
 ## Technology Stack
 
-- **Backend:** Python
-- **Frontend:** React.js
-- **Build Tool:** Vite
-- **Agent Workflow Visualisation:** React Flow
-- **Email Integration:** Brevo API
-- **Testing:** Pytest
-- **Version Control:** Git and GitHub
+| Area | Technologies |
+|---|---|
+| Backend | Python |
+| Frontend | React, JavaScript, Vite |
+| Agent Architecture | React Flow |
+| Email Integration | Brevo API |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
 
 ## Project Structure
 
 ```text
-conversios-review-intelligence/
-├── frontend/                 # Agent Architecture interface
-├── team-dashboard/           # Team Dashboard interface
-├── src/                      # Python backend modules
-├── tests/                    # Automated test suite
+conversios-review-agent/
+├── frontend/          # Agent Architecture interface
+├── team-dashboard/    # Team Dashboard
+├── src/               # Python backend modules
+├── tests/             # Automated tests
+├── docs/
+│   └── images/        # Project screenshots
 ├── .gitignore
 └── README.md
 ```
@@ -71,17 +104,10 @@ conversios-review-intelligence/
 
 ### Prerequisites
 
-- Python 3.12 or later
+- Python 3.12+
 - Node.js and npm
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/anjaleen-batra/conversios-review-intelligence.git
-cd conversios-review-intelligence
-```
-
-### 2. Run Agent Architecture
+### 1. Run the Agent Architecture
 
 ```bash
 cd frontend
@@ -89,9 +115,9 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open: `http://localhost:5173`
 
-### 3. Run Team Dashboard
+### 2. Run the Team Dashboard
 
 Open another terminal:
 
@@ -101,30 +127,23 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5174`.
+Open: `http://localhost:5174`
 
-### 4. Run automated tests
+### 3. Run Backend Tests
 
 From the project root:
 
 ```bash
-python -m pip install pytest
 python -m pytest -v
 ```
 
-## Testing
+**Test Results:** 57 tests passed, including 26 passing subtests.
 
-The project includes automated tests covering eligibility detection, email draft generation, Brevo sending safeguards, follow-up scheduling, review management, and reply approval workflows.
+## Current Project Scope and Limitations
 
-At the time of this release, all 57 tests and 26 parameterised subtests passed.
+This project is a functional prototype. The Team Dashboard currently uses mock data and is not connected to the live Conversios production database. Brevo email delivery was tested with internal recipients, and sending requires manual approval. Review replies are prepared for human approval rather than automatically published.
 
-## Current Scope and Limitations
-
-- The Team Dashboard currently uses mock data for demonstration.
-- Live integration with the company's production database has not been implemented.
-- Email sending was tested with internal test recipients through Brevo and manual approval.
-- Review replies are prepared for human approval; automated public publishing is not implemented.
-- API credentials and environment-specific configuration are not included in this repository.
+Sensitive credentials and environment files are excluded from the repository.
 
 ## Author
 
@@ -132,4 +151,4 @@ At the time of this release, all 57 tests and 26 parameterised subtests passed.
 B.Tech – Information Technology  
 Manipal University Jaipur
 
-GitHub: https://github.com/anjaleen-batra
+[GitHub Repository](https://github.com/anjaleen-batra/conversios-review-intelligence)
